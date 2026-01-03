@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formação Estrategista 7D | Transforme Lançamentos em Milhões</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #222222;
+            --accent: #00ff88;
+            --accent-dark: #00cc6a;
+            --warning: #ff4757;
+            --gold: #ffd32a;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-light: #cccccc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.3); }
+            50% { box-shadow: 0 0 60px rgba(0, 255, 136, 0.6); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { border-color: var(--accent); }
+            50% { border-color: var(--gold); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Urgency Header */
+        .urgency-header {
+            background: linear-gradient(90deg, var(--warning) 0%, #ff6b81 100%);
+            padding: 14px 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            animation: slideDown 0.5s ease;
+        }
+
+        .urgency-header p {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .urgency-header .badge {
+            background: var(--bg-dark);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 800;
+            animation: pulse 1s infinite;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 20px 80px;
+            background: var(--bg-dark);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(0, 255, 136, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-text {
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: rgba(0, 255, 136, 0.3);
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--gray-light);
+            margin-bottom: 35px;
+            max-width: 550px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-description {
+                margin: 0 auto 35px;
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .hero-stats {
+                justify-content: center;
+            }
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        @media (max-width: 900px) {
+            .stat-item {
+                text-align: center;
+            }
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            animation: fadeInRight 0.8s ease;
+            position: relative;
+        }
+
+        .video-placeholder {
+            background: var(--bg-card);
+            border-radius: 20px;
+            aspect-ratio: 16/9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-placeholder:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(0,255,136,0.05) 0%, transparent 50%);
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--bg-dark);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+        }
+
+        .video-placeholder p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--warning);
+            padding: 6px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .live-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 18px 45px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: glow 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--accent-dark);
+        }
+
+        .cta-button i {
+            font-size: 18px;
+        }
+
+        .cta-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .cta-note i {
+            color: var(--accent);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--gray-light);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Problems Section */
+        .problems-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #151515 100%);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .problem-card {
+            background: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 35px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--warning);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--warning);
+            background: var(--bg-card-hover);
+        }
+
+        .problem-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 71, 87, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--warning);
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Foundation Section */
+        .foundation-section {
+            background: #151515;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .foundation-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .foundation-quote {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .foundation-quote blockquote {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .foundation-quote blockquote::before {
+            content: '"';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 120px;
+            color: var(--accent);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .foundation-quote blockquote strong {
+            color: var(--accent);
+        }
+
+        .foundation-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 40px auto;
+            border-radius: 2px;
+        }
+
+        .pillars-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .pillars-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pillar-box {
+            background: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .pillar-box:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--bg-dark);
+            margin: 0 auto 25px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .pillar-box h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .pillar-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .pillar-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 14px;
+            color: var(--gray-light);
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .pillar-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pillar-list li i {
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        /* Modules Section */
+        .modules-section {
+            background: var(--bg-dark);
+        }
+
+        .modules-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .modules-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--gold) 100%);
+            border-radius: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .modules-timeline::before {
+                left: 20px;
+            }
+        }
+
+        .module-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .module-number {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-card);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .module-item:hover .module-number {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        @media (max-width: 600px) {
+            .module-number {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            .module-item {
+                gap: 20px;
+            }
+        }
+
+        .module-content {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .module-item:hover .module-content {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .module-tag {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .module-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .module-content p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .module-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .module-topics span {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--gray-light);
+        }
+
+        /* AI Section */
+        .ai-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2300ff88' fill-opacity='0.03'%3E%3Cpath d='M0 0h20v20H0V0zm20 20h20v20H20V20z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .ai-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 900px) {
+            .ai-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .ai-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .ai-graphic {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 204, 106, 0.05) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .ai-graphic::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border: 2px dashed rgba(0, 255, 136, 0.3);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-graphic i {
+            font-size: 80px;
+            color: var(--accent);
+        }
+
+        .ai-text h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .ai-text h2 span {
+            color: var(--accent);
+        }
+
+        .ai-text p {
+            font-size: 16px;
+            color: var(--gray-light);
+            margin-bottom: 30px;
+        }
+
+        .ai-list {
+            list-style: none;
+        }
+
+        .ai-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 900px) {
+            .ai-list li {
+                justify-content: center;
+            }
+        }
+
+        .ai-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ai-list li i {
+            width: 35px;
+            height: 35px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Expert Section */
+        .expert-section {
+            background: var(--bg-dark);
+        }
+
+        .expert-card {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 60px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .expert-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 30px;
+            }
+        }
+
+        .expert-image {
+            position: relative;
+        }
+
+        .expert-image img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 20px;
+            border: 3px solid var(--accent);
+        }
+
+        .expert-badge {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .expert-info h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .expert-info p {
+            font-size: 15px;
+            color: var(--gray-light);
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .expert-quote {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .expert-quote p {
+            font-style: italic;
+            color: var(--white);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .expert-numbers {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .expert-numbers {
+                justify-content: center;
+            }
+        }
+
+        .expert-stat {
+            text-align: center;
+        }
+
+        .expert-stat .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .expert-stat .label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: #151515;
+        }
+
+        .testimonials-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--bg-dark);
+        }
+
+        .testimonial-author h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .testimonial-author span {
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--gray-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-result {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--accent);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Bonus Section */
+        .bonus-section {
+            background: var(--bg-dark);
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .bonus-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .bonus-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .bonus-card {
+            background: linear-gradient(135deg, rgba(255, 211, 42, 0.05) 0%, rgba(255, 211, 42, 0.02) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 35px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .bonus-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(255, 211, 42, 0.1);
+        }
+
+        .bonus-tag {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 6px 50px;
+            font-size: 10px;
+            font-weight: 800;
+            transform: rotate(45deg);
+        }
+
+        .bonus-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 211, 42, 0.15);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .bonus-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .bonus-card p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .bonus-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .bonus-value .old {
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-right: 10px;
+        }
+
+        .bonus-value .free {
+            color: var(--gold);
+        }
+
+        /* Guarantee */
+        .guarantee-section {
+            background: #151515;
+        }
+
+        .guarantee-box {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(0, 255, 136, 0.03);
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            padding: 60px 50px;
+        }
+
+        .guarantee-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            color: var(--bg-dark);
+            margin: 0 auto 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .guarantee-box h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .guarantee-box p {
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* Pricing */
+        .pricing-section {
+            background: var(--bg-dark);
+            padding: 120px 20px;
+        }
+
+        .pricing-card {
+            max-width: 580px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 3px solid var(--accent);
+            border-radius: 30px;
+            padding: 50px 45px;
+            text-align: center;
+            position: relative;
+            animation: borderGlow 3s infinite;
+        }
+
+        .pricing-popular {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 10px 35px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        .pricing-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .pricing-old {
+            font-size: 18px;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-bottom: 5px;
+        }
+
+        .pricing-current {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .pricing-current small {
+            font-size: 1.5rem;
+            vertical-align: top;
+        }
+
+        .pricing-installments {
+            font-size: 15px;
+            color: var(--gray-light);
+            margin-bottom: 30px;
+        }
+
+        .spots-warning {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 15px;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        .spots-warning i {
+            color: var(--warning);
+        }
+
+        .spots-count {
+            font-weight: 800;
+            color: var(--warning);
+            font-size: 1.2em;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 15px;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            color: var(--accent);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        .pricing-secure {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .pricing-secure i {
+            color: var(--accent);
+        }
+
+        /* FAQ */
+        .faq-section {
+            background: #151515;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #3a3a3a;
+        }
+
+        .faq-item.active {
+            border-color: var(--accent);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 22px 25px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .faq-question i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 0 25px 22px;
+            font-size: 15px;
+            color: var(--gray-light);
+            line-height: 1.7;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--bg-dark);
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 18px;
+            color: rgba(0, 0, 0, 0.7);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .cta-button {
+            background: var(--bg-dark);
+            color: var(--accent);
+            animation: none;
+        }
+
+        .final-cta .cta-button:hover {
+            background: #1a1a1a;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Mobile CTA */
+        .mobile-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-dark);
+            padding: 15px 20px;
+            border-top: 2px solid var(--accent);
+            z-index: 9998;
+            display: none;
+        }
+
+        .mobile-cta .cta-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-cta {
+                display: block;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            right: 20px;
+            max-width: 380px;
+            background: var(--white);
+            color: var(--bg-dark);
+            border-radius: 15px;
+            padding: 18px 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            z-index: 9997;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @media (min-width: 769px) {
+            .notification {
+                bottom: 30px;
+                right: auto;
+            }
+        }
+
+        .notification.sale {
+            border-left: 5px solid var(--accent);
+        }
+
+        .notification.warning {
+            border-left: 5px solid var(--warning);
+        }
+
+        .notification-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .notification.sale .notification-icon {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-dark);
+        }
+
+        .notification.warning .notification-icon {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--warning);
+        }
+
+        .notification-body {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .notification-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Exit Popup */
+        .exit-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 20px;
+        }
+
+        .exit-popup {
+            background: var(--bg-card);
+            border: 3px solid var(--warning);
+            border-radius: 25px;
+            padding: 50px 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 0.4s ease;
+            position: relative;
+        }
+
+        .exit-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .exit-popup h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .exit-popup h2 span {
+            color: var(--warning);
+        }
+
+        .exit-popup > p {
+            font-size: 15px;
+            color: var(--gray-light);
+            margin-bottom: 25px;
+        }
+
+        .exit-popup .spots-warning {
+            margin-bottom: 25px;
+        }
+
+        .exit-popup .cta-button {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .exit-skip {
+            font-size: 13px;
+            color: var(--gray);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Urgency Header -->
+    <header class="urgency-header">
+        <p>
+            <i class="fas fa-bolt"></i>
+            Últimas vagas para a turma de Janeiro/2026 —
+            <span class="badge" id="header-spots">30 VAGAS</span>
+            <i class="fas fa-bolt"></i>
+        </p>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-label">Formação Completa 2026</span>
+                    <h1>Domine <span>O Jogo do Lançamento</span> e Nunca Mais Dependa de Sorte</h1>
+                    <p class="hero-description">
+                        Aprenda os fundamentos imutáveis de Marketing, Vendas e Gestão com aplicação de IA para criar lançamentos milionários de forma consistente e previsível.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">+R$7M</div>
+                            <div class="stat-label">Em Lançamentos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">+200</div>
+                            <div class="stat-label">Alunos Formados</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">97%</div>
+                            <div class="stat-label">Satisfação</div>
+                        </div>
+                    </div>
+                    <a href="#pricing" class="cta-button">
+                        <i class="fas fa-rocket"></i>
+                        Garantir Minha Vaga
+                    </a>
+                    <div class="cta-note">
+                        <i class="fas fa-shield-alt"></i>
+                        Garantia de 7 dias • Pagamento seguro
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="video-placeholder">
+                        <div class="live-badge">Ao Vivo</div>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <p>Assista a aula gratuita</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems -->
+    <section class="problems-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">O Problema</span>
+                <h2 class="section-title">Você Se Identifica Com Algum Desses Cenários?</h2>
+                <p class="section-subtitle">A maioria dos estrategistas enfrenta esses obstáculos em silêncio. Você não precisa mais.</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card reveal">
+                    <div class="problem-icon"><i class="fas fa-user-times"></i></div>
+                    <h3>Perde Experts a Todo Momento</h3>
+                    <p>Trabalha duro em um lançamento e depois é descartado. Não sabe criar parcerias duradouras e lucrativas.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon"><i class="fas fa-percentage"></i></div>
+                    <h3>Aceita Qualquer Percentual</h3>
+                    <p>Por medo de perder o projeto, aceita splits baixos e trabalha muito para ganhar pouco no final.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Resultados Inconsistentes</h3>
+                    <p>Um lançamento funciona, o outro não. Não tem um método replicável e previsível.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon"><i class="fas fa-users-slash"></i></div>
+                    <h3>Não Conhece o Avatar</h3>
+                    <p>Cria estratégias genéricas porque não fez estudo profundo de quem realmente vai comprar.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>Ignora os Números</h3>
+                    <p>Se você não entende seus números, você não é empresário. É apenas alguém torcendo para dar certo.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon"><i class="fas fa-comment-slash"></i></div>
+                    <h3>Não Quebra Objeções</h3>
+                    <p>Perde vendas todos os dias porque não tem método para lidar com as objeções do público.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foundation -->
+    <section class="foundation-section">
+        <div class="container">
+            <div class="foundation-quote reveal">
+                <blockquote>
+                    Quando você aprende o <strong>fundamento e a estratégia</strong> de alguma coisa, você <strong>jamais esquece</strong>... passe o tempo que passar. Os fundamentos não mudam nunca. Antes era carta, hoje é WhatsApp. O canal muda, os princípios permanecem.
+                </blockquote>
+            </div>
+            <div class="foundation-divider"></div>
+            <div class="pillars-container">
+                <div class="pillar-box reveal">
+                    <div class="pillar-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Marketing</h3>
+                    <ul class="pillar-list">
+                        <li><i class="fas fa-check"></i> Audiência qualificada através de conteúdos estratégicos</li>
+                        <li><i class="fas fa-check"></i> Promessa simples e atrativa</li>
+                        <li><i class="fas fa-check"></i> Produto que gera transformação real</li>
+                        <li><i class="fas fa-check"></i> Métodos de captação para seu avatar</li>
+                    </ul>
+                </div>
+                <div class="pillar-box reveal">
+                    <div class="pillar-icon"><i class="fas fa-sitemap"></i></div>
+                    <h3>Gestão</h3>
+                    <ul class="pillar-list">
+                        <li><i class="fas fa-check"></i> Processos claros e documentados</li>
+                        <li><i class="fas fa-check"></i> Pessoas certas nos lugares certos</li>
+                        <li><i class="fas fa-check"></i> Sistemas que escalam operações</li>
+                        <li><i class="fas fa-check"></i> Desenvolvimento de sucessores</li>
+                    </ul>
+                </div>
+                <div class="pillar-box reveal">
+                    <div class="pillar-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Vendas</h3>
+                    <ul class="pillar-list">
+                        <li><i class="fas fa-check"></i> Entender a urgência do cliente</li>
+                        <li><i class="fas fa-check"></i> Ser interessante e ter conversas de valor</li>
+                        <li><i class="fas fa-check"></i> Vender é como conquistar um namoro</li>
+                        <li><i class="fas fa-check"></i> Transformação real = vendas sustentáveis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules -->
+    <section class="modules-section" id="modules">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Conteúdo Completo</span>
+                <h2 class="section-title">O Que Você Vai Aprender</h2>
+                <p class="section-subtitle">Metodologia prática, direto ao ponto, para você aplicar imediatamente nos seus lançamentos.</p>
+            </div>
+            <div class="modules-timeline">
+                <div class="module-item reveal">
+                    <div class="module-number">01</div>
+                    <div class="module-content">
+                        <span class="module-tag">Fundamental</span>
+                        <h3>Como Não Perder o Expert</h3>
+                        <p>A arte de criar parcerias duradouras, lucrativas e blindadas juridicamente.</p>
+                        <div class="module-topics">
+                            <span>Modelo de Contrato</span>
+                            <span>Comunicação Eficaz</span>
+                            <span>Gestão de Expectativas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-item reveal">
+                    <div class="module-number">02</div>
+                    <div class="module-content">
+                        <span class="module-tag">Lucrativo</span>
+                        <h3>Negociação de Percentual</h3>
+                        <p>Aprenda a negociar splits justos e ganhar o que você realmente merece.</p>
+                        <div class="module-topics">
+                            <span>Scripts Validados</span>
+                            <span>Modelos de Split</span>
+                            <span>Quando Recusar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-item reveal">
+                    <div class="module-number">03</div>
+                    <div class="module-content">
+                        <span class="module-tag">Estratégico</span>
+                        <h3>Aquecimento Holístico</h3>
+                        <p>Prepare sua audiência para comprar antes mesmo de abrir o carrinho.</p>
+                        <div class="module-topics">
+                            <span>Mapa do Aquecimento</span>
+                            <span>Gatilhos Mentais</span>
+                            <span>Cronograma</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-item reveal">
+                    <div class="module-number">04</div>
+                    <div class="module-content">
+                        <span class="module-tag">Avançado</span>
+                        <h3>O Jogo do Lançamento</h3>
+                        <p>Estratégia completa para lançamentos de 7 dígitos de forma consistente.</p>
+                        <div class="module-topics">
+                            <span>Estudo de Avatar</span>
+                            <span>Quebra de Objeções</span>
+                            <span>Provas de Transformação</span>
+                            <span>Análise de Números</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-item reveal">
+                    <div class="module-number">05</div>
+                    <div class="module-content">
+                        <span class="module-tag">Inovador</span>
+                        <h3>IA Aplicada no Lançamento</h3>
+                        <p>Use inteligência artificial para criar, automatizar e escalar seus resultados.</p>
+                        <div class="module-topics">
+                            <span>Conteúdo com IA</span>
+                            <span>Copies Persuasivas</span>
+                            <span>Automações</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Section -->
+    <section class="ai-section">
+        <div class="container">
+            <div class="ai-content">
+                <div class="ai-visual reveal">
+                    <div class="ai-graphic">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+                <div class="ai-text reveal">
+                    <h2>Inteligência Artificial <span>Aplicada</span></h2>
+                    <p>Enquanto seus concorrentes fazem tudo manualmente, você vai usar IA para criar conteúdos, copies e análises em minutos. Multiplique sua produtividade e resultados.</p>
+                    <ul class="ai-list">
+                        <li><i class="fas fa-magic"></i> Geração de conteúdo estratégico para aquecimento</li>
+                        <li><i class="fas fa-pen-fancy"></i> Copies de alta conversão com prompts validados</li>
+                        <li><i class="fas fa-user-cog"></i> Análise de avatar automatizada e profunda</li>
+                        <li><i class="fas fa-comments-dollar"></i> Scripts de vendas otimizados por IA</li>
+                        <li><i class="fas fa-shield-alt"></i> Quebra de objeções inteligente</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert -->
+    <section class="expert-section" id="expert">
+        <div class="container">
+            <div class="expert-card reveal">
+                <div class="expert-image">
+                    <img src="foto.png" alt="Expert">
+                    <div class="expert-badge">
+                        <i class="fas fa-award"></i>
+                        Expert Certificada
+                    </div>
+                </div>
+                <div class="expert-info">
+                    <h2>Quem Vai Te Guiar</h2>
+                    <p>Estrategista de lançamentos com mais de 5 anos de experiência no mercado digital. Participou de projetos que somam mais de R$ 7 milhões em faturamento.</p>
+                    <p>Especialista em criar parcerias duradouras com experts e transformar estrategistas iniciantes em profissionais de 7 dígitos.</p>
+                    <div class="expert-quote">
+                        <p>"Transformação real é o mais importante de tudo. Se seu cliente não receber uma transformação real, você não consegue ter vendas sustentáveis a longo prazo."</p>
+                    </div>
+                    <div class="expert-numbers">
+                        <div class="expert-stat">
+                            <div class="value">+R$7M</div>
+                            <div class="label">Faturados</div>
+                        </div>
+                        <div class="expert-stat">
+                            <div class="value">+200</div>
+                            <div class="label">Alunos</div>
+                        </div>
+                        <div class="expert-stat">
+                            <div class="value">5+</div>
+                            <div class="label">Anos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Provas Reais</span>
+                <h2 class="section-title">Resultados dos Nossos Alunos</h2>
+                <p class="section-subtitle">Histórias reais de quem aplicou o método e transformou sua carreira.</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">RL</div>
+                        <div class="testimonial-author">
+                            <h4>Rafael Lima</h4>
+                            <span>Estrategista</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Antes eu perdia experts a cada 2 lançamentos. Depois do método, estou há 14 meses com o mesmo expert e já fizemos 6 lançamentos!"</p>
+                    <div class="testimonial-result">
+                        <i class="fas fa-trophy"></i>
+                        R$ 890.000 no último lançamento
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">CM</div>
+                        <div class="testimonial-author">
+                            <h4>Carla Mendes</h4>
+                            <span>Co-produtora</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"O módulo de negociação mudou minha vida. Sai de 10% para 25% de split usando os scripts do curso. Valeu cada centavo!"</p>
+                    <div class="testimonial-result">
+                        <i class="fas fa-chart-line"></i>
+                        Aumentou ganhos em 150%
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">PS</div>
+                        <div class="testimonial-author">
+                            <h4>Pedro Santos</h4>
+                            <span>Gestor + Estrategista</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"O aquecimento holístico é genial. Minha taxa de conversão subiu de 1,2% para 3,8%. Os números falam por si!"</p>
+                    <div class="testimonial-result">
+                        <i class="fas fa-bullseye"></i>
+                        ROI de 12x no lançamento
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonus -->
+    <section class="bonus-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Exclusivo</span>
+                <h2 class="section-title">Bônus Para os Primeiros Inscritos</h2>
+                <p class="section-subtitle">Apenas para quem garantir vaga até 15 de Janeiro de 2026</p>
+            </div>
+            <div class="bonus-grid">
+                <!-- Linha 1 - 3 bônus -->
+                <div class="bonus-card reveal">
+                    <div class="bonus-tag">BÔNUS</div>
+                    <div class="bonus-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3>Contrato Blindado</h3>
+                    <p>Template revisado por advogados para proteger sua parceria com o expert.</p>
+                    <div class="bonus-value">
+                        <span class="old">R$ 997</span>
+                        <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+                <div class="bonus-card reveal">
+                    <div class="bonus-tag">BÔNUS</div>
+                    <div class="bonus-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Pack de 50 Prompts IA</h3>
+                    <p>Prompts validados para criar conteúdos, copies e estratégias com ChatGPT.</p>
+                    <div class="bonus-value">
+                        <span class="old">R$ 497</span>
+                        <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+                <div class="bonus-card reveal">
+                    <div class="bonus-tag">BÔNUS</div>
+                    <div class="bonus-icon"><i class="fas fa-crosshairs"></i></div>
+                    <h3>Template Estudo Avatar</h3>
+                    <p>Planilha completa para fazer estudo profundo do avatar em 2 horas.</p>
+                    <div class="bonus-value">
+                        <span class="old">R$ 297</span>
+                        <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+                <!-- Linha 2 - 3 bônus -->
+                <div class="bonus-card reveal">
+                    <div class="bonus-tag">BÔNUS</div>
+                    <div class="bonus-icon"><i class="fas fa-comments"></i></div>
+                    <h3>30 Scripts Objeções</h3>
+                    <p>Scripts prontos para as objeções mais comuns em qualquer nicho.</p>
+                    <div class="bonus-value">
+                        <span class="old">R$ 397</span>
+                        <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+                <div class="bonus-card reveal">
+                    <div class="bonus-tag">BÔNUS</div>
+                    <div class="bonus-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>Checklist de Lançamento</h3>
+                    <p>Checklist completo com todas as etapas do lançamento para não esquecer nada.</p>
+                    <div class="bonus-value">
+                        <span class="old">R$ 197</span>
+                        <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+                <div class="bonus-card reveal">
+                    <div class="bonus-tag">BÔNUS</div>
+                    <div class="bonus-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <h3>Swipe File de Emails</h3>
+                    <p>Sequência completa de emails de lançamento prontos para copiar e colar.</p>
+                    <div class="bonus-value">
+                        <span class="old">R$ 347</span>
+                        <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee -->
+    <section class="guarantee-section">
+        <div class="container">
+            <div class="guarantee-box reveal">
+                <div class="guarantee-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>Garantia Incondicional de 7 Dias</h2>
+                <p>Você tem 7 dias para acessar todo o conteúdo, aplicar as estratégias e decidir se faz sentido para você. Se não ficar 100% satisfeito, devolvemos cada centavo. Sem perguntas, sem burocracia. Seu risco é zero.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="pricing-card reveal">
+                <div class="pricing-popular">
+                    <i class="fas fa-fire"></i> Oferta de Lançamento
+                </div>
+                <h2>Formação Estrategista 7D</h2>
+                <p class="pricing-old">De R$ 2.997,00</p>
+                <div class="pricing-current"><small>R$</small>997</div>
+                <p class="pricing-installments">ou 12x de R$ 97,42</p>
+                
+                <div class="spots-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Restam apenas <span class="spots-count" id="pricing-spots">30</span> vagas!
+                </div>
+
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check-circle"></i> Acesso vitalício completo</li>
+                    <li><i class="fas fa-check-circle"></i> Módulo: Como Não Perder o Expert</li>
+                    <li><i class="fas fa-check-circle"></i> Módulo: Negociação de %</li>
+                    <li><i class="fas fa-check-circle"></i> Módulo: Aquecimento Holístico</li>
+                    <li><i class="fas fa-check-circle"></i> Módulo: O Jogo do Lançamento</li>
+                    <li><i class="fas fa-check-circle"></i> Módulo: IA no Lançamento</li>
+                    <li><i class="fas fa-check-circle"></i> Bônus: Contrato Blindado (R$ 997)</li>
+                    <li><i class="fas fa-check-circle"></i> Bônus: Pack 50 Prompts IA (R$ 497)</li>
+                    <li><i class="fas fa-check-circle"></i> Bônus: Template Avatar (R$ 297)</li>
+                    <li><i class="fas fa-check-circle"></i> Bônus: 30 Scripts Objeções (R$ 397)</li>
+                    <li><i class="fas fa-check-circle"></i> Bônus: Checklist de Lançamento (R$ 197)</li>
+                    <li><i class="fas fa-check-circle"></i> Bônus: Swipe File de Emails (R$ 347)</li>
+                    <li><i class="fas fa-check-circle"></i> Garantia de 7 dias</li>
+                </ul>
+
+                <a href="#" class="cta-button pricing-cta">
+                    <i class="fas fa-lock-open"></i>
+                    Garantir Minha Vaga Agora
+                </a>
+
+                <div class="pricing-secure">
+                    <i class="fas fa-lock"></i>
+                    Pagamento 100% seguro • Acesso imediato
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Dúvidas</span>
+                <h2 class="section-title">Perguntas Frequentes</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Serve para iniciantes?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim! O curso foi estruturado do básico ao avançado. Se está começando, aprenderá os fundamentos corretos. Se já tem experiência, vai otimizar suas estratégias.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Por quanto tempo tenho acesso?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Acesso vitalício! Assista quantas vezes quiser, no seu ritmo, com todas as atualizações futuras incluídas sem custo adicional.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        A garantia realmente funciona?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>100%! Você tem 7 dias para testar. Se não gostar por qualquer motivo, basta solicitar reembolso por email. Devolvemos tudo, sem perguntas.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Funciona para qualquer nicho?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim! Os fundamentos são universais. Temos alunos em saúde, finanças, desenvolvimento pessoal, relacionamentos, negócios e muito mais.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Preciso já ter um expert?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Não. O curso também ensina como encontrar, abordar e fechar parcerias com experts do zero.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Como funciona a parte de IA?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Você receberá prompts prontos e validados para ChatGPT e outras ferramentas. Ensinamos a criar conteúdos, copies, análises e muito mais com IA.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>Pronto Para Dominar O Jogo?</h2>
+            <p>Os fundamentos não mudam. Aprenda uma vez, aplique para sempre. Sua jornada para os 7 dígitos começa agora.</p>
+            <a href="#pricing" class="cta-button">
+                <i class="fas fa-rocket"></i>
+                Garantir Minha Vaga
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Formação Estrategista 7D. Todos os direitos reservados.</p>
+            <p><a href="#">Termos de Uso</a> | <a href="#">Política de Privacidade</a></p>
+            <p style="margin-top: 20px; font-size: 12px; max-width: 600px; margin-left: auto; margin-right: auto;">Este produto não garante a obtenção de resultados. Qualquer referência ao desempenho não deve ser interpretada como garantia de resultados.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile CTA -->
+    <div class="mobile-cta">
+        <a href="#pricing" class="cta-button">
+            <i class="fas fa-rocket"></i>
+            Garantir Minha Vaga
+        </a>
+    </div>
+
+    <!-- Exit Popup -->
+    <div class="exit-overlay" id="exitPopup">
+        <div class="exit-popup">
+            <button class="exit-close" onclick="closeExit()"><i class="fas fa-times"></i></button>
+            <h2>Espera! <span>Não Vai Assim...</span></h2>
+            <p>Você está prestes a perder a chance de transformar sua carreira como estrategista.</p>
+            <div class="spots-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                Restam apenas <span class="spots-count" id="popup-spots">30</span> vagas!
+            </div>
+            <a href="#pricing" class="cta-button" onclick="closeExit()">
+                <i class="fas fa-lock-open"></i>
+                Quero Garantir Minha Vaga
+            </a>
+            <p class="exit-skip" onclick="closeExit()">Não, prefiro perder essa oportunidade</p>
+        </div>
+    </div>
+
+    <script>
+        // Spots Management
+        let spots = 30;
+        
+        function updateSpots() {
+            document.getElementById('header-spots').textContent = spots + ' VAGAS';
+            document.getElementById('pricing-spots').textContent = spots;
+            document.getElementById('popup-spots').textContent = spots;
+        }
+
+        // Names and Cities
+        const names = ['Maria S.', 'João P.', 'Ana C.', 'Pedro M.', 'Lucas F.', 'Julia A.', 'Rafael B.', 'Fernanda L.', 'Bruno G.', 'Amanda T.', 'Diego N.', 'Thiago V.', 'Camila H.', 'Ricardo S.', 'Beatriz M.'];
+        const cities = ['São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Curitiba', 'Porto Alegre', 'Salvador', 'Brasília', 'Fortaleza', 'Recife', 'Florianópolis'];
+
+        function getRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // Notifications
+        let notificationActive = false;
+
+        function showNotification(type, title, text) {
+            if (notificationActive) return;
+            notificationActive = true;
+
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = 'notification ' + type;
+            notification.innerHTML = `
+                <div class="notification-icon"><i class="fas ${type === 'sale' ? 'fa-check' : 'fa-bell'}"></i></div>
+                <div class="notification-body">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-text">${text}</div>
+                </div>
+                <button class="notification-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    notification.remove();
+                    notificationActive = false;
+                }, 300);
+            }, 4500);
+        }
+
+        // Notification Cycle
+        let cycle = 0;
+        function runNotificationCycle() {
+            if (cycle % 2 === 0) {
+                showNotification('sale', 'Nova Inscrição! 🎉', `${getRandom(names)} de ${getRandom(cities)} acabou de entrar!`);
+            } else {
+                if (spots > 5) spots--;
+                updateSpots();
+                showNotification('warning', '⚠️ Vagas Acabando!', `Restam apenas ${spots} vagas disponíveis!`);
+            }
+            cycle++;
+        }
+
+        setTimeout(runNotificationCycle, 5000);
+        setInterval(runNotificationCycle, 15000);
+
+        // Exit Popup
+        let exitShown = false;
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 10 && !exitShown) {
+                document.getElementById('exitPopup').style.display = 'flex';
+                exitShown = true;
+            }
+        });
+
+        function closeExit() {
+            document.getElementById('exitPopup').style.display = 'none';
+        }
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('active');
+            });
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Init spots
+        updateSpots();
+    </script>
+</body>
+</html>
